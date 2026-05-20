@@ -1,0 +1,67 @@
+{
+  "name": "comprafacil",
+  "version": "1.0.0",
+  "description": "CompraFacil - Control inteligente de compras del hogar",
+  "main": "electron/main.js",
+  "author": "Rafael Rosas",
+  "license": "MIT",
+  "scripts": {
+    "dev": "nodemon src/app.js",
+    "start": "node src/app.js",
+    "electron": "electron .",
+    "frontend:build": "cd frontend && npm run build",
+    "desktop:dev": "npm run frontend:build && electron .",
+    "desktop:dist": "npm run frontend:build && electron-builder"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "bcryptjs": "^2.4.3",
+    "cheerio": "^1.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.18.3",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "mysql2": "^3.11.5",
+    "serve": "^14.2.4"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "nodemon": "^3.1.9",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.comprafacil.app",
+    "productName": "CompraFacil",
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "frontend/dist/**/*",
+      "frontend/public/favicon.png",
+      "package.json",
+      ".env"
+    ],
+    "extraResources": [
+      {
+        "from": "frontend/public/favicon.png",
+        "to": "favicon.png"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "frontend/public/favicon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CompraFacil"
+    }
+  }
+}
