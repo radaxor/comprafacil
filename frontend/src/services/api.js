@@ -4,16 +4,16 @@ const isViteDev =
   window.location.hostname === 'localhost' &&
   window.location.port === '5173';
 
-const baseURL = isViteDev
-  ? 'http://localhost:4000/api'
-  : '/api';
+const apiBaseUrl =
+  import.meta.env.VITE_API_URL ||
+  (isViteDev ? 'http://localhost:4000/api' : '/api');
 
 const api = axios.create({
-  baseURL,
+  baseURL: apiBaseUrl,
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 10000,
+  timeout: 15000,
 });
 
 api.interceptors.request.use((config) => {
